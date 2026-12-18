@@ -9,7 +9,13 @@ module = ast.Module(
         ast.FunctionDef(
             name="hello_world",
             args=ast.arguments(
-                args=[], vararg=None, kwonlyargs=[], kw_defaults=[], kwarg=None
+                posonlyargs=[],
+                args=[],
+                vararg=None,
+                kwonlyargs=[],
+                kw_defaults=[],
+                kwarg=None,
+                defaults=[],
             ),
             body=[
                 ast.Expr(

@@ -230,7 +230,7 @@ class GherkinDocument(BaseModel):
         return GherkinDocument(
             name=file.name[: -len(".feature")],
             filepath=file,
-            **official_doc,  # type: ignore
+            **official_doc,
         )
 
     def __repr__(self) -> str:

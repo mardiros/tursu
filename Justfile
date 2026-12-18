@@ -24,7 +24,7 @@ lint:
     uv run ruff check .
 
 typecheck:
-    uv run mypy src
+    uv run ty check src/ tests/
 
 test: lint typecheck unittest functest
 
@@ -50,11 +50,11 @@ cov test_suite=default_unittest_suite:
 fmt:
     uv run ruff check --fix .
     uv run ruff format src tests
+    uv run ty check --fix src/ tests/
 
 
 release major_minor_patch: test && changelog
-    uvx --with=pdm,pdm-bump --python-preference system pdm bump {{major_minor_patch}}
-    uv sync --group dev --group playwright --frozen
+    uv version --bump {{major_minor_patch}}
 
 changelog:
     uv run python scripts/write_changelog.py
@@ -64,7 +64,7 @@ changelog:
     $EDITOR CHANGELOG.md
 
 publish:
-    git commit -am "Release $(uv run scripts/get_version.py)"
+    git commit -am "Release $(uv version --short --color=never)"
     git push
-    git tag "v$(uv run scripts/get_version.py)"
-    git push origin "v$(uv run scripts/get_version.py)"
+    git tag "v$(uv version --short --color=never)"
+    git push origin "v$(uv version --short --color=never)"

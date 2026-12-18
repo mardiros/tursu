@@ -186,13 +186,20 @@ def test_build_tags_decorators(
             ast.FunctionDef(
                 name="test_dummy",
                 args=ast.arguments(
-                    args=[], vararg=None, kwonlyargs=[], kw_defaults=[], kwarg=None
+                    posonlyargs=[],
+                    args=[],
+                    vararg=None,
+                    kwonlyargs=[],
+                    kw_defaults=[],
+                    kwarg=None,
+                    defaults=[],
                 ),
                 body=[ast.Expr(value=ast.Constant(value=Ellipsis))],
                 decorator_list=decorators,
                 lineno=1,
             )
-        ]
+        ],
+        type_ignores=[],
     )
     tmod = TestModule("dummy", module)
     assert str(tmod) == expected_result
@@ -431,7 +438,13 @@ def test_build_args(
             ast.FunctionDef(
                 name="test_dummy",
                 args=ast.arguments(
-                    args=args, vararg=None, kwonlyargs=[], kw_defaults=[], kwarg=None
+                    posonlyargs=[],
+                    args=args,
+                    vararg=None,
+                    kwonlyargs=[],
+                    kw_defaults=[],
+                    kwarg=None,
+                    defaults=[],
                 ),
                 body=[
                     ast.Expr(value=ast.Constant(Ellipsis)),
@@ -439,7 +452,8 @@ def test_build_args(
                 decorator_list=[],
                 lineno=1,
             )
-        ]
+        ],
+        type_ignores=[],
     )
     tmod = TestModule("dummy", module)
     assert str(tmod) == expected_result
@@ -607,7 +621,13 @@ def test_build_step_kwargs(
             ast.FunctionDef(
                 name="test_dummy",
                 args=ast.arguments(
-                    args=[], vararg=None, kwonlyargs=[], kw_defaults=[], kwarg=None
+                    posonlyargs=[],
+                    args=[],
+                    vararg=None,
+                    kwonlyargs=[],
+                    kw_defaults=[],
+                    kwarg=None,
+                    defaults=[],
                 ),
                 body=[
                     ast.Expr(
@@ -621,7 +641,8 @@ def test_build_step_kwargs(
                 decorator_list=[],
                 lineno=1,
             )
-        ]
+        ],
+        type_ignores=[],
     )
     tmod = TestModule("dummy", module)
     assert str(tmod) == expected_result
@@ -990,7 +1011,13 @@ def test_parse_data_table(
             ast.FunctionDef(
                 name="test_dummy",
                 args=ast.arguments(
-                    args=[], vararg=None, kwonlyargs=[], kw_defaults=[], kwarg=None
+                    posonlyargs=[],
+                    args=[],
+                    vararg=None,
+                    kwonlyargs=[],
+                    kw_defaults=[],
+                    kwarg=None,
+                    defaults=[],
                 ),
                 body=[
                     ast.Expr(
@@ -1004,7 +1031,8 @@ def test_parse_data_table(
                 decorator_list=[],
                 lineno=1,
             )
-        ]
+        ],
+        type_ignores=[],
     )
     tmod = TestModule("dummy", module)
     assert str(tmod) == expected_result
@@ -1458,7 +1486,13 @@ def test_parse_data_table_ex(
             ast.FunctionDef(
                 name="test_dummy",
                 args=ast.arguments(
-                    args=[], vararg=None, kwonlyargs=[], kw_defaults=[], kwarg=None
+                    posonlyargs=[],
+                    args=[],
+                    vararg=None,
+                    kwonlyargs=[],
+                    kw_defaults=[],
+                    kwarg=None,
+                    defaults=[],
                 ),
                 body=[
                     ast.Expr(
@@ -1471,8 +1505,9 @@ def test_parse_data_table_ex(
                 ],
                 decorator_list=[],
                 lineno=1,
-            )
-        ]
+            ),
+        ],
+        type_ignores=[],
     )
     tmod = TestModule("dummy", module)
     assert str(tmod) == expected_result
@@ -1725,7 +1760,13 @@ def test_parse_docstring(
             ast.FunctionDef(
                 name="test_dummy",
                 args=ast.arguments(
-                    args=[], vararg=None, kwonlyargs=[], kw_defaults=[], kwarg=None
+                    posonlyargs=[],
+                    args=[],
+                    vararg=None,
+                    kwonlyargs=[],
+                    kw_defaults=[],
+                    kwarg=None,
+                    defaults=[],
                 ),
                 body=[
                     ast.Expr(
@@ -1739,7 +1780,8 @@ def test_parse_docstring(
                 decorator_list=[],
                 lineno=1,
             )
-        ]
+        ],
+        type_ignores=[],
     )
     tmod = TestModule("dummy", module)
     assert str(tmod) == expected_result
@@ -1796,7 +1838,10 @@ def test_build_function(
     )
     fn.add_step(step, [scenario, step])
 
-    module = ast.Module(body=[fn.to_ast()])
+    module = ast.Module(
+        body=[fn.to_ast()],
+        type_ignores=[],
+    )
     tmod = TestModule("dummy", module)
     assert str(tmod) == expected_result
 
@@ -1853,6 +1898,9 @@ def test_build_async_function(
     )
     fn.add_step(step, [async_scenario, step])
 
-    module = ast.Module(body=[fn.to_ast()])
+    module = ast.Module(
+        body=[fn.to_ast()],
+        type_ignores=[],
+    )
     tmod = TestModule("dummy", module)
     assert str(tmod) == expected_result

@@ -120,7 +120,7 @@ def tursu_collect_file() -> None:
     conftest_mod = inspect.getmodule(inspect.stack()[1][0])  # this is conftest.py
     assert conftest_mod
 
-    def pytest_collect_file(  # type: ignore
+    def pytest_collect_file(
         parent: pytest.Package, file_path: Path
     ) -> GherkinTestModule | None:
         module_name = conftest_mod.__name__
