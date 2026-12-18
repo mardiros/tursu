@@ -37,7 +37,7 @@ jobs:
 
       - name: Check types
         run: |
-          uv run mypy src/tursu/
+          uv run ty check src/tursu/
 
       - name: Run tests
         # https://github.com/pytest-dev/pytest-cov/issues/510
