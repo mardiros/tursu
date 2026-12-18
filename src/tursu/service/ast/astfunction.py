@@ -240,7 +240,7 @@ class TestFunctionWriter:
                 )
                 tag_decorator = ast.Attribute(value=decorator, attr=tag, ctx=ast.Load())
                 decorator_list.append(tag_decorator)
-        return decorator_list  # type: ignore
+        return decorator_list
 
     def get_tags(self, stack: Sequence[Any]) -> set[str]:
         """
@@ -386,6 +386,7 @@ class TestFunctionWriter:
                                 ),
                                 ctx=ast.Load(),
                             ),
+                            args=[],
                             keywords=doc_string_keywords,
                         )
                     )
@@ -406,6 +407,7 @@ class TestFunctionWriter:
                         id=self.registry.get_models_type(self.package_name, typ),
                         ctx=ast.Load(),
                     ),
+                    args=[],
                     keywords=doc_string_keywords,
                 )
             return ast.keyword(arg="doc_string", value=call_doc_string_node)
@@ -518,6 +520,7 @@ class TestFunctionWriter:
                     id=self.registry.get_models_type(self.package_name, typ),
                     ctx=ast.Load(),
                 ),
+                args=[],
                 keywords=datatable_keywords,
             )
             return ast.keyword(arg="data_table", value=call_rev_datatable_node)
@@ -548,6 +551,7 @@ class TestFunctionWriter:
                             id=self.registry.get_models_type(self.package_name, typ),
                             ctx=ast.Load(),
                         ),
+                        args=[],
                         keywords=datatable_keywords,
                     )
                 )

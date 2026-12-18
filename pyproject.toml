@@ -21,7 +21,7 @@ classifiers = [
   "Typing :: Typed",
 ]
 version = "1.1.1"
-requires-python = ">=3.11"
+requires-python = ">=3.11,<4"
 dependencies = [
   "gherkin-official >=32.0.0",
   "pydantic >=2.10.6,<3",
@@ -46,11 +46,11 @@ tursu = "tursu.entrypoints.plugin"
 [dependency-groups]
 dev = [
   "factory-boy >=3.3.3",
-  "mypy >=1.4.0,<2",
   "pytest >=9,<10",
   "pytest-asyncio >=1,<2",
   "pytest-cov >=6.0.0,<7",
-  "starlette >=0.46.2",
+  "starlette >=1,<2",
+  "ty >=1.4.0,<2",
   "uvicorn >=0.34.1",
 ]
 docs = [

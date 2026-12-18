@@ -82,7 +82,7 @@ def cast_to_annotation(
 
         try:
             # the type can't be a date or a datetime anymore
-            return annotation(value)  # type: ignore
+            return annotation(value)
         except (ValueError, TypeError) as exc:
             raise ValueError(f"Cannot cast '{value}' to {annotation}: {exc}") from exc
 
@@ -93,7 +93,7 @@ def cast_to_annotation(
             f"Value '{value}' is not a valid Literal: {get_args(annotation)}"
         )
 
-    if isinstance(annotation, type) and issubclass(annotation, Enum):  # type: ignore
+    if isinstance(annotation, type) and issubclass(annotation, Enum):
         try:
             return annotation[value]
         except KeyError:
@@ -316,7 +316,7 @@ class RegExPatternMatcher(RegexBasePattern):
         super().__init__(pattern, signature)
         try:
             self.re_pattern = re.compile(f"^{pattern}$")
-        except re.PatternError as exc:
+        except re.PatternError as exc:  # type: ignore
             raise PatternError(f"Can't compile to regex: {pattern}: {exc}") from exc
 
     def hightlight(

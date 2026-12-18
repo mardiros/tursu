@@ -66,7 +66,7 @@ class StepDefinition:
         return self.pattern == other.pattern and self.hook == other.hook
 
     def __repr__(self) -> str:
-        return f'StepDefinition("{self.pattern}", {self.hook.__qualname__})'
+        return f'StepDefinition("{self.pattern}", {self.hook.__qualname__})'  # type: ignore
 
     def __call__(self, **kwargs: Any) -> Coroutine[Any, Any, Any] | None:
         """Will call the hook with the given parameter."""
